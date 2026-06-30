@@ -11,8 +11,8 @@ export function CreatorCard({ creator }: { creator: Creator }) {
         </div>
         <StatusBadge status={creator.collaborationStatus} />
       </div>
-      <p className="mt-4 text-sm text-slate-600">Audience: {creator.audience}</p>
-      <p className="mt-2 text-sm text-slate-600">Platforms: {creator.platforms.join(", ")}</p>
+      <p className="mt-4 text-sm text-slate-600">受众： {creator.audience}</p>
+      <p className="mt-2 text-sm text-slate-600">平台： {creator.platforms.join(", ")}</p>
       <div className="mt-4 flex flex-wrap gap-2">
         {creator.tags.map((tag) => (
           <span key={tag} className="rounded-full bg-brand-50 px-3 py-1 text-xs font-medium text-brand-700">{tag}</span>

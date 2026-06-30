@@ -1,15 +1,3 @@
-import { CreatorCard } from "@/components/CreatorCard";
-import { creators } from "@/data/mockData";
-
-export default function CreatorsPage() {
-  return (
-    <div>
-      <div className="mb-6">
-        <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">Partnership CRM</p>
-        <h2 className="text-3xl font-bold text-slate-950">Creators & Influencers</h2>
-        <p className="mt-2 text-slate-600">Track creator niches, collaboration stage, audience fit, and active platforms.</p>
-      </div>
-      <div className="grid gap-5 lg:grid-cols-3">{creators.map((creator) => <CreatorCard key={creator.id} creator={creator} />)}</div>
-    </div>
-  );
-}
+"use client";
+import { useMemo, useState } from "react"; import { CreatorCard } from "@/components/CreatorCard"; import { FilterBar } from "@/components/FilterBar"; import { FormSection, buttonClass, inputClass } from "@/components/FormSection"; import { platforms } from "@/data/mockData"; import { creatorStatusOptions, statusText, matchesText, splitValues, useFilterOptions, useMarketingData } from "@/hooks/useMarketingData";
+export default function CreatorsPage(){const {creators,addCreator}=useMarketingData(); const [name,setName]=useState("");const [niche,setNiche]=useState("");const [audience,setAudience]=useState("");const [platformText,setPlatformText]=useState("Xiaohongshu");const [status,setStatus]=useState("Prospect");const [tagText,setTagText]=useState("");const [q,setQ]=useState("");const [pf,setPf]=useState("");const [st,setSt]=useState("");const [tag,setTag]=useState("");const tags=useFilterOptions(creators); const filtered=useMemo(()=>creators.filter(i=>matchesText([i.name,i.niche,i.audience,...i.platforms,...i.tags],q)&&(!pf||i.platforms.includes(pf))&&(!st||i.collaborationStatus===st)&&(!tag||i.tags.includes(tag))),[creators,q,pf,st,tag]); return <div><div className="mb-6"><p className="text-sm font-semibold uppercase tracking-wider text-brand-600">达人合作</p><h2 className="text-3xl font-bold text-slate-950">达人管理</h2><p className="mt-2 text-slate-600">记录达人定位、受众、合作阶段和常用平台。</p></div><FormSection title="新增达人"><form className="grid gap-3 md:grid-cols-2" onSubmit={e=>{e.preventDefault();if(!name.trim())return;addCreator({name,niche,audience,platforms:splitValues(platformText),collaborationStatus:status as any,tags:splitValues(tagText)});setName("");setNiche("");setAudience("");setTagText("");}}><input className={inputClass} value={name} onChange={e=>setName(e.target.value)} placeholder="达人名称（必填）"/><input className={inputClass} value={niche} onChange={e=>setNiche(e.target.value)} placeholder="达人定位"/><input className={inputClass} value={audience} onChange={e=>setAudience(e.target.value)} placeholder="受众人群"/><select className={inputClass} value={status} onChange={e=>setStatus(e.target.value)}>{creatorStatusOptions.map(s=><option key={s} value={s}>{statusText[s]}</option>)}</select><input className={inputClass} value={platformText} onChange={e=>setPlatformText(e.target.value)} placeholder="平台，用逗号分隔"/><input className={inputClass} value={tagText} onChange={e=>setTagText(e.target.value)} placeholder="标签，用逗号分隔"/><button className={buttonClass}>保存达人</button></form></FormSection><FilterBar search={q} onSearchChange={setQ} platform={pf} onPlatformChange={setPf} status={st} onStatusChange={setSt} tag={tag} onTagChange={setTag} platforms={platforms} statuses={creatorStatusOptions} tags={tags}/><div className="grid gap-5 lg:grid-cols-3">{filtered.map(creator=><CreatorCard key={creator.id} creator={creator}/>)}</div></div>}

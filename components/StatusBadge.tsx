@@ -14,10 +14,24 @@ const statusStyles: Record<string, string> = {
   Paused: "bg-red-50 text-red-700 ring-red-200",
 };
 
+const statusLabels: Record<string, string> = {
+  Idea: "选题",
+  Drafting: "撰写中",
+  Review: "待审核",
+  Scheduled: "已排期",
+  Published: "已发布",
+  Blocked: "卡住了",
+  Prospect: "待沟通",
+  Contacted: "已联系",
+  Negotiating: "洽谈中",
+  Active: "合作中",
+  Paused: "已暂停",
+};
+
 export function StatusBadge({ status }: { status: Status | string }) {
   return (
     <span className={`inline-flex items-center rounded-full px-3 py-1 text-xs font-semibold ring-1 ${statusStyles[status] ?? statusStyles.Idea}`}>
-      {status}
+      {statusLabels[status] ?? status}
     </span>
   );
 }

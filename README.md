@@ -1,94 +1,80 @@
-# Marketing Content Manager MVP
+# 营销内容管理工具 MVP
 
-A beginner-friendly starter MVP for a web-based Marketing Content Management Tool. It helps marketing teams organize content topics, short-form scripts, creator collaborations, publishing platforms, and campaign status before connecting a real database.
+这是一个适合新手本地使用的营销内容管理小工具。你可以在浏览器里管理内容选题、短视频脚本、达人资料和发布计划。
 
-## Product purpose
+## 这个版本能做什么
 
-This product is designed for small marketing teams that need one lightweight workspace to manage:
+- 全中文界面，默认保留示例数据，打开后就知道怎么填。
+- 新增内容选题、脚本、达人和发布计划。
+- 新增数据会保存在当前浏览器的 `localStorage`，刷新页面不会丢失。
+- 支持搜索，并可按平台、状态、标签筛选。
+- 不需要数据库，不需要登录系统，先做一个能本地使用的 MVP。
 
-- Content topics and campaign ideas.
-- Video scripts, hooks, and draft status.
-- Creator and influencer collaboration details.
-- Platform publishing plans for Bilibili, Douyin, Xiaohongshu, and other social channels.
-- Campaign progress and tags such as brand story, product seeding, and social issue.
+## 小白怎么运行
 
-## Tech stack
-
-- [Next.js](https://nextjs.org/) with the App Router.
-- TypeScript for typed mock data and reusable components.
-- Tailwind CSS for practical, responsive styling.
-- Local mock data in `data/mockData.ts` so the MVP can evolve without database setup.
-
-## Getting started
-
-Install dependencies:
+1. 先安装 Node.js（建议安装 LTS 长期支持版）。
+2. 打开终端，进入这个项目文件夹。
+3. 安装依赖：
 
 ```bash
 npm install
 ```
 
-Run the local development server:
+4. 启动本地网站：
 
 ```bash
 npm run dev
 ```
 
-Build for production:
+5. 在浏览器打开：
+
+```text
+http://localhost:3000
+```
+
+## 小白怎么使用
+
+- **首页看板**：快速查看现在有多少选题、脚本、达人和发布计划。
+- **内容选题**：填写标题、说明、负责人、平台和标签，点击“保存选题”。
+- **脚本库**：填写脚本标题、开场钩子、脚本形式和标签，点击“保存脚本”。
+- **达人管理**：填写达人名称、定位、受众、合作状态、平台和标签，点击“保存达人”。
+- **发布计划**：填写活动名称、发布内容、平台、负责人、日期和状态，点击“保存发布计划”。
+- **搜索和筛选**：每个列表上方都有搜索框；有些页面还能按平台、状态、标签筛选。
+
+## 关于数据保存
+
+当前版本的数据保存在你自己的浏览器 `localStorage` 里：
+
+- 刷新页面后仍然存在。
+- 换浏览器或换电脑不会自动同步。
+- 清理浏览器缓存/站点数据后，新增内容可能被删除。
+- 初始示例数据来自 `data/mockData.ts`，方便你参考填写格式。
+
+## 常用命令
+
+```bash
+npm run dev
+```
+
+启动本地开发服务器。
 
 ```bash
 npm run build
 ```
 
-Run linting:
+检查项目是否可以正常打包。
 
 ```bash
 npm run lint
 ```
 
-Open [http://localhost:3000](http://localhost:3000) to view the dashboard.
+运行代码检查。
 
-## Project structure
+## 项目结构
 
 ```text
-.
-├── app/
-│   ├── campaigns/          # Campaign calendar and publishing status page
-│   ├── creators/           # Creator and influencer management page
-│   ├── ideas/              # Content ideas management page
-│   ├── scripts/            # Script library page
-│   ├── globals.css         # Tailwind base styles
-│   ├── layout.tsx          # App shell with sidebar navigation
-│   └── page.tsx            # Homepage dashboard
-├── components/
-│   ├── ContentCard.tsx     # Reusable idea/script card
-│   ├── CreatorCard.tsx     # Reusable creator profile card
-│   ├── DataTable.tsx       # Simple table/list component
-│   ├── Sidebar.tsx         # Sidebar navigation
-│   └── StatusBadge.tsx     # Reusable status label
-├── data/
-│   └── mockData.ts         # Local JSON-style mock data and TypeScript types
-├── next.config.mjs
-├── package.json
-├── tailwind.config.ts
-└── tsconfig.json
+app/                 页面
+components/          可复用界面组件
+hooks/               localStorage 数据读写和筛选辅助逻辑
+data/mockData.ts     初始示例数据和类型
 ```
-
-## Current MVP pages
-
-- **Dashboard:** Summary metrics, priority ideas, and upcoming publishing status.
-- **Content Ideas:** Topic cards with owners, tags, status, and target platforms.
-- **Script Library:** Reusable script hooks and short-form content outlines.
-- **Creators & Influencers:** Creator profiles, niches, collaboration status, and platform fit.
-- **Campaign Calendar & Status:** Publishing schedule, owners, deliverables, and platform status.
-
-## Expanding the MVP
-
-Good next additions include forms for creating and editing records, local persistence, filters by tag/platform/status, authentication, and eventually a hosted database such as Supabase or Postgres.
-
-## Contributing
-
-Contributions are welcome. Please read [CONTRIBUTING.md](CONTRIBUTING.md) before opening an issue or pull request.
-
-## Roadmap
-
-See [ROADMAP.md](ROADMAP.md) for planned product phases.

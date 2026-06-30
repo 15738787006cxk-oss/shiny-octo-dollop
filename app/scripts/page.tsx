@@ -1,15 +1,3 @@
-import { ContentCard } from "@/components/ContentCard";
-import { scripts } from "@/data/mockData";
-
-export default function ScriptsPage() {
-  return (
-    <div>
-      <div className="mb-6">
-        <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">Creative drafts</p>
-        <h2 className="text-3xl font-bold text-slate-950">Script Library</h2>
-        <p className="mt-2 text-slate-600">Organize hooks, short-form outlines, and review status for reusable campaign scripts.</p>
-      </div>
-      <div className="grid gap-5 lg:grid-cols-2">{scripts.map((script) => <ContentCard key={script.id} item={script} />)}</div>
-    </div>
-  );
-}
+"use client";
+import { useMemo, useState } from "react"; import { ContentCard } from "@/components/ContentCard"; import { FilterBar } from "@/components/FilterBar"; import { FormSection, buttonClass, inputClass } from "@/components/FormSection"; import { matchesText, splitValues, statusOptions, statusText, useFilterOptions, useMarketingData } from "@/hooks/useMarketingData";
+export default function ScriptsPage(){const {scripts,addScript}=useMarketingData(); const [title,setTitle]=useState("");const [hook,setHook]=useState("");const [format,setFormat]=useState("");const [status,setStatus]=useState("Drafting");const [tagText,setTagText]=useState("");const [q,setQ]=useState("");const [st,setSt]=useState("");const [tag,setTag]=useState("");const tags=useFilterOptions(scripts); const filtered=useMemo(()=>scripts.filter(i=>matchesText([i.title,i.hook,i.format,...i.tags],q)&&(!st||i.status===st)&&(!tag||i.tags.includes(tag))),[scripts,q,st,tag]); return <div><div className="mb-6"><p className="text-sm font-semibold uppercase tracking-wider text-brand-600">创意草稿</p><h2 className="text-3xl font-bold text-slate-950">脚本库</h2><p className="mt-2 text-slate-600">管理短视频开场、脚本结构和审核状态。</p></div><FormSection title="新增脚本"><form className="grid gap-3 md:grid-cols-2" onSubmit={e=>{e.preventDefault();if(!title.trim())return;addScript({title,hook,format,status:status as any,tags:splitValues(tagText)});setTitle("");setHook("");setFormat("");setTagText("");}}><input className={inputClass} value={title} onChange={e=>setTitle(e.target.value)} placeholder="脚本标题（必填）"/><select className={inputClass} value={status} onChange={e=>setStatus(e.target.value)}>{statusOptions.map(s=><option key={s} value={s}>{statusText[s]}</option>)}</select><textarea className={`${inputClass} md:col-span-2`} value={hook} onChange={e=>setHook(e.target.value)} placeholder="开场钩子"/><input className={inputClass} value={format} onChange={e=>setFormat(e.target.value)} placeholder="脚本形式"/><input className={inputClass} value={tagText} onChange={e=>setTagText(e.target.value)} placeholder="标签，用逗号分隔"/><button className={buttonClass}>保存脚本</button></form></FormSection><FilterBar search={q} onSearchChange={setQ} status={st} onStatusChange={setSt} tag={tag} onTagChange={setTag} statuses={statusOptions} tags={tags}/><div className="grid gap-5 lg:grid-cols-2">{filtered.map(script=><ContentCard key={script.id} item={script}/>)}</div></div>}
