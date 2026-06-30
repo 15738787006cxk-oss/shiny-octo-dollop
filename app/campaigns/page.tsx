@@ -1,23 +1,3 @@
-import { DataTable } from "@/components/DataTable";
-import { StatusBadge } from "@/components/StatusBadge";
-import { campaignStatus, platforms } from "@/data/mockData";
-
-export default function CampaignsPage() {
-  return (
-    <div className="space-y-6">
-      <div>
-        <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">Publishing operations</p>
-        <h2 className="text-3xl font-bold text-slate-950">Campaign Calendar & Status</h2>
-        <p className="mt-2 text-slate-600">Coordinate deliverables, publishing dates, platform ownership, and campaign progress.</p>
-      </div>
-      <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-        <h3 className="font-semibold text-slate-950">Supported platforms</h3>
-        <div className="mt-3 flex flex-wrap gap-2">{platforms.map((platform) => <span key={platform} className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700">{platform}</span>)}</div>
-      </div>
-      <DataTable
-        headers={["Campaign", "Deliverable", "Platform", "Owner", "Publish date", "Status"]}
-        rows={campaignStatus.map((item) => [item.campaign, item.deliverable, item.platform, item.owner, item.publishDate, <StatusBadge key={item.id} status={item.status} />])}
-      />
-    </div>
-  );
-}
+"use client";
+import { useMemo, useState } from "react"; import { DataTable } from "@/components/DataTable"; import { FilterBar } from "@/components/FilterBar"; import { FormSection, buttonClass, inputClass } from "@/components/FormSection"; import { StatusBadge } from "@/components/StatusBadge"; import { platforms } from "@/data/mockData"; import { matchesText, statusOptions, statusText, useMarketingData } from "@/hooks/useMarketingData";
+export default function CampaignsPage(){const {campaigns,addCampaign}=useMarketingData(); const [campaign,setCampaign]=useState("");const [deliverable,setDeliverable]=useState("");const [platform,setPlatform]=useState("Douyin");const [owner,setOwner]=useState("");const [publishDate,setPublishDate]=useState("");const [status,setStatus]=useState("Scheduled");const [q,setQ]=useState("");const [pf,setPf]=useState("");const [st,setSt]=useState(""); const filtered=useMemo(()=>campaigns.filter(i=>matchesText([i.campaign,i.deliverable,i.platform,i.owner,i.publishDate],q)&&(!pf||i.platform===pf)&&(!st||i.status===st)),[campaigns,q,pf,st]); return <div className="space-y-6"><div><p className="text-sm font-semibold uppercase tracking-wider text-brand-600">发布运营</p><h2 className="text-3xl font-bold text-slate-950">发布计划</h2><p className="mt-2 text-slate-600">安排活动、发布内容、平台、负责人、日期和进度。</p></div><FormSection title="新增发布计划"><form className="grid gap-3 md:grid-cols-3" onSubmit={e=>{e.preventDefault();if(!campaign.trim()||!deliverable.trim())return;addCampaign({campaign,deliverable,platform,owner,publishDate,status:status as any});setCampaign("");setDeliverable("");setOwner("");setPublishDate("");}}><input className={inputClass} value={campaign} onChange={e=>setCampaign(e.target.value)} placeholder="活动名称（必填）"/><input className={inputClass} value={deliverable} onChange={e=>setDeliverable(e.target.value)} placeholder="发布内容（必填）"/><select className={inputClass} value={platform} onChange={e=>setPlatform(e.target.value)}>{platforms.map(p=><option key={p} value={p}>{p}</option>)}</select><input className={inputClass} value={owner} onChange={e=>setOwner(e.target.value)} placeholder="负责人"/><input className={inputClass} type="date" value={publishDate} onChange={e=>setPublishDate(e.target.value)}/><select className={inputClass} value={status} onChange={e=>setStatus(e.target.value)}>{statusOptions.map(s=><option key={s} value={s}>{statusText[s]}</option>)}</select><button className={buttonClass}>保存发布计划</button></form></FormSection><FilterBar search={q} onSearchChange={setQ} platform={pf} onPlatformChange={setPf} status={st} onStatusChange={setSt} platforms={platforms} statuses={statusOptions}/><div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"><h3 className="font-semibold text-slate-950">支持的平台</h3><div className="mt-3 flex flex-wrap gap-2">{platforms.map(p=><span key={p} className="rounded-full bg-slate-100 px-3 py-1 text-sm text-slate-700">{p}</span>)}</div></div><DataTable headers={["活动", "发布内容", "平台", "负责人", "发布日期", "状态"]} rows={filtered.map(i=>[i.campaign,i.deliverable,i.platform,i.owner,i.publishDate,<StatusBadge key={i.id} status={i.status}/>])}/></div>}

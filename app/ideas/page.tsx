@@ -1,15 +1,5 @@
-import { ContentCard } from "@/components/ContentCard";
-import { contentTopics } from "@/data/mockData";
-
-export default function IdeasPage() {
-  return (
-    <div>
-      <div className="mb-6">
-        <p className="text-sm font-semibold uppercase tracking-wider text-brand-600">Content pipeline</p>
-        <h2 className="text-3xl font-bold text-slate-950">Content Ideas</h2>
-        <p className="mt-2 text-slate-600">Capture campaign topics, owners, tags, and target platforms before they become scripts.</p>
-      </div>
-      <div className="grid gap-5 lg:grid-cols-2">{contentTopics.map((topic) => <ContentCard key={topic.id} item={topic} />)}</div>
-    </div>
-  );
-}
+"use client";
+import { useMemo, useState } from "react";
+import { ContentCard } from "@/components/ContentCard"; import { FilterBar } from "@/components/FilterBar"; import { FormSection, buttonClass, inputClass } from "@/components/FormSection";
+import { platforms } from "@/data/mockData"; import { matchesText, splitValues, statusOptions, statusText, useFilterOptions, useMarketingData } from "@/hooks/useMarketingData";
+export default function IdeasPage(){const {topics,addTopic}=useMarketingData(); const [title,setTitle]=useState(""); const [summary,setSummary]=useState(""); const [owner,setOwner]=useState(""); const [status,setStatus]=useState("Idea"); const [platformText,setPlatformText]=useState("Douyin"); const [tagText,setTagText]=useState(""); const [q,setQ]=useState(""); const [pf,setPf]=useState(""); const [st,setSt]=useState(""); const [tag,setTag]=useState(""); const tags=useFilterOptions(topics); const filtered=useMemo(()=>topics.filter(i=>matchesText([i.title,i.summary,i.owner,...i.tags,...i.targetPlatforms],q)&&(!pf||i.targetPlatforms.includes(pf))&&(!st||i.status===st)&&(!tag||i.tags.includes(tag))),[topics,q,pf,st,tag]); return <div><div className="mb-6"><p className="text-sm font-semibold uppercase tracking-wider text-brand-600">内容流程</p><h2 className="text-3xl font-bold text-slate-950">内容选题</h2><p className="mt-2 text-slate-600">记录营销想法、负责人、标签和目标平台。</p></div><FormSection title="新增内容选题"><form className="grid gap-3 md:grid-cols-2" onSubmit={e=>{e.preventDefault(); if(!title.trim())return; addTopic({title,summary,owner,tags:splitValues(tagText),status:status as any,targetPlatforms:splitValues(platformText)}); setTitle("");setSummary("");setOwner("");setTagText("");}}><input className={inputClass} value={title} onChange={e=>setTitle(e.target.value)} placeholder="选题标题（必填）"/><input className={inputClass} value={owner} onChange={e=>setOwner(e.target.value)} placeholder="负责人"/><textarea className={`${inputClass} md:col-span-2`} value={summary} onChange={e=>setSummary(e.target.value)} placeholder="简单说明这个选题"/><select className={inputClass} value={status} onChange={e=>setStatus(e.target.value)}>{statusOptions.map(s=><option key={s} value={s}>{statusText[s]}</option>)}</select><input className={inputClass} value={platformText} onChange={e=>setPlatformText(e.target.value)} placeholder="平台，用逗号分隔"/><input className={inputClass} value={tagText} onChange={e=>setTagText(e.target.value)} placeholder="标签，用逗号分隔"/><button className={buttonClass}>保存选题</button></form></FormSection><FilterBar search={q} onSearchChange={setQ} platform={pf} onPlatformChange={setPf} status={st} onStatusChange={setSt} tag={tag} onTagChange={setTag} platforms={platforms} statuses={statusOptions} tags={tags}/><div className="grid gap-5 lg:grid-cols-2">{filtered.map(topic=><ContentCard key={topic.id} item={topic}/>)}</div></div>}
