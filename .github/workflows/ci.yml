@@ -1,0 +1,35 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches:
+      - main
+      - master
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    name: Validate repository
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+
+      - name: Confirm documentation files exist
+        run: |
+          set -euo pipefail
+          test -s README.md
+          test -s CONTRIBUTING.md
+          test -s ROADMAP.md
+          test -s .github/ISSUE_TEMPLATE/bug_report.md
+          test -s .github/ISSUE_TEMPLATE/feature_request.md
+          test -s .github/ISSUE_TEMPLATE/documentation.md
+
+      - name: Report repository status
+        run: |
+          echo "Repository scaffolding is present."
+          echo "Add project-specific build, lint, and test commands as the codebase grows."
